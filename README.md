@@ -173,11 +173,39 @@ grep -n "COMPLETAR" index.html ingles.html
 
 | Sección                  | Qué falta                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
-| Sobre mí                 | Sustituir la imagen de la sección por una foto o ilustración propia       |
 | Stack — IA y LLM         | Confirmar si RAG, agentes y bases vectoriales son experiencia real        |
+| Stack — Web Backend      | Confirmar PostgreSQL y Redis                                               |
+| Stack — Web Frontend     | Confirmar si sigue usando jQuery en proyectos actuales                     |
+| Stack — Mobile           | Indicar la versión de Expo que maneja                                     |
 | Experiencia              | Años y rol exacto de cada empresa                                        |
 | Proyectos IA             | Estado real, fecha y enlaces a repositorio o demo de cada proyecto       |
+| Portafolio               | `zombie.pe` no resuelve: actualizar la URL                               |
 | Contacto                 | Ciudad de referencia y disponibilidad para proyectos remotos              |
+
+### Sobre la sección Stack
+
+La sección **Stack** está respaldada por la **API pública de GitHub** del owner
+(<https://github.com/fralch>): cada tecnología listada aparece en el
+`package.json`, en el `pubspec.yaml` o en el árbol de archivos de alguno de sus
+repositorios. Es lo que permite afirmar React Native, Expo, Flutter, Laravel,
+FastAPI, NestJS, Docker o GitHub Actions sin inventar nada.
+
+Lo que **no** aparece ni con repos ni con `package.json` —versiones concretas de
+Expo, PostgreSQL, Redis, RAG, bases vectoriales, agentes, proveedores de LLM,
+años de experiencia o métricas— queda marcado con `[COMPLETAR: ...]` para que lo
+confirme el owner.
+
+Puedes re-verificarlo tú mismo:
+
+```bash
+# repositorios y lenguajes
+curl -s https://api.github.com/users/fralch/repos?per_page=100 | jq -r '.[].language' | sort | uniq -c | sort -rn
+
+# dependencias de un repo concreto
+curl -s https://raw.githubusercontent.com/fralch/Zarahemla/master/package.json | jq '.dependencies'
+```
+
+
 
 ### Imagen de la sección "Sobre mí"
 

@@ -104,24 +104,16 @@ $(window).load(function() {
 			}
 		};
 
-		var filterizd = $('.showcase-container').filterizr(filtrOptions);
+		// Filterizr registra su propio handler de click sobre cualquier elemento
+		// con data-filter, asi que el filtrado real lo hace el plugin.
+		// Aqui solo nos encargamos del estado visual de la pestana activa.
+		$('.showcase-container').filterizr(filtrOptions);
 
         $('.portfolio-nav li').click(function() {
             var item = $(this);
-            var filter = item.data('filter');
 
             $('.portfolio-nav li').removeClass('active-tab');
             item.addClass('active-tab');
-
-            if (filter === 'all') {
-                filterizd.filter();
-            }
-            else {
-                filterizd.filter(function() {
-                    var categories = ($(this).data('category') + '').split(',');
-                    return $.inArray(filter.toString(), categories) !== -1;
-                });
-            }
         });
 
     });
