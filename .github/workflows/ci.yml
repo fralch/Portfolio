@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-css:
+    name: Compilar SCSS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar styles.scss -> styles.css
+        run: npm run build:css
+
+      - name: Verificar que styles.css esta actualizado
+        run: |
+          if git diff --quiet -- res/css/styles.css; then
+            echo "styles.css esta sincronizado con styles.scss"
+          else
+            echo "::error::res/css/styles.css no coincide con styles.scss. Ejecuta 'npm run build:css' y commitea el resultado."
+            git --no-pager diff -- res/css/styles.css
+            exit 1
+          fi
+
+  validate-html:
+    name: Validar HTML y paridad ES/EN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Comprobar ids unicos y estructura ES/EN equivalente
+        run: node .github/scripts/check-pages.js
+
+  link-check:
+    name: Comprobar que los assets locales existen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar assets referenciados
+        run: node .github/scripts/check-assets.js
