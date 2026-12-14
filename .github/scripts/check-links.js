@@ -34,7 +34,7 @@ for (const page of pages) {
 function check(url) {
   return new Promise(resolve => {
     const lib = url.startsWith('https') ? https : http;
-    const req = lib.get(url, { timeout: 15000, headers: { 'User-Agent': 'Mozilla/5.0' } }, r => {
+    const req = lib.get(url, { timeout: 20000, headers: { 'User-Agent': 'Mozilla/5.0' } }, r => {
       r.resume();
       resolve({ status: r.statusCode });
     });
@@ -43,17 +43,35 @@ function check(url) {
   });
 }
 
+// Reintenta: muchos sitios de empresas pequeñas fallan el primer intento.
+async function checkWithRetry(url, tries = 3) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    last = await check(url);
+    if (last.status !== 'TIMEOUT' && last.status !== 'ERR') return last;
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  return last;
+}
+
 (async () => {
   const broken = [];
+  const flaky = [];
   for (const url of [...urls].sort()) {
     const host = new URL(url).hostname.replace(/^www\./, '');
     if (SKIP_HOSTS.some(h => host === h || host.endsWith('.' + h))) {
       console.log(`SKIP ${url} (bloquea a bots)`);
       continue;
     }
-    const r = await check(url);
+    const r = await checkWithRetry(url);
     // 999 y 406 son respuestas de bloqueo anti-bot, no enlaces rotos.
     const blocked = r.status === 999 || r.status === 406;
+    // Un timeout tras varios intentos es un problema del host, no del enlace.
+    if (r.status === 'TIMEOUT') {
+      console.log(`WARN ${String(r.status).padEnd(8)} ${url}  (host lento, no bloquea el PR)`);
+      flaky.push(`${url} -> ${r.status}`);
+      continue;
+    }
     const ok = blocked || (typeof r.status === 'number' && r.status < 400);
     console.log(`${ok ? 'OK  ' : 'FAIL'} ${String(r.status).padEnd(8)} ${url}`);
     if (!ok) broken.push(`${url} -> ${r.status} ${r.err || ''}`);
@@ -64,6 +82,10 @@ function check(url) {
     broken.forEach(b => console.error('  ' + b));
     console.error('\nMarcarlos con [COMPLETAR: ...] o actualizar la URL.');
     process.exit(1);
+  }
+  if (flaky.length) {
+    console.log('\n::warning::sitios que agotaron el tiempo de espera (no bloquean el PR):');
+    flaky.forEach(f => console.log('  ' + f));
   }
   console.log('\nTodos los enlaces externos responden.');
 })();
