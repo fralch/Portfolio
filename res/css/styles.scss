@@ -237,6 +237,27 @@ input:focus {
     &:focus {
         box-shadow: inset 0 0 5px rgba(0,0,0,0.75);
     }
+
+    //boton deshabilitado: se usa cuando falta un enlace por confirmar
+    &.button-disabled {
+        background-color: transparent;
+        border: 1px dashed rgba(241, 196, 15, 0.7);
+        color: #f1c40f;
+        cursor: default;
+        padding: 0.4rem 1.5rem;
+        text-transform: none;
+
+        &:hover {
+            background-color: transparent;
+        }
+
+        .to-complete {
+            background-color: transparent;
+            border: none;
+            color: inherit;
+            padding: 0;
+        }
+    }
 }
 
 //icons
@@ -317,6 +338,55 @@ div:hover > h3 > .icon-header {
     color: white;
 }
 
+// Red de seguridad global contra el overflow horizontal en moviles.
+// Cualquier bloque con contenido largo (code, URLs, palabras sin espacios)
+// se parte antes de ensanchar la pagina.
+body {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+
+    code, pre, samp, kbd {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+}
+
+// Bootstrap 3 da a .row un margen negativo de -15px para compensar el padding
+// de .container. Pero a partir de 768px .container tiene ancho fijo (750px)
+// y el .row se sale 15px del viewport, generando scroll horizontal.
+//
+// Se compensa el margen del .row cuando esta dentro de un .container: el
+// padding del contenedor ya hace de guia.
+.container {
+    > .row {
+        margin-left: 0;
+        margin-right: 0;
+
+        // Y las columnas se ajustan para ocupar el ancho del contenido.
+        > [class*="col-"] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
+
+// La plantilla de Bootstrap 3 anida un .row dentro de otro .row: el
+// <section class="row ..."> que envuelve cada seccion ya aporta el margen
+// negativo de -15px, y dentro el .container vuelve a sumar 15px de padding
+// a cada lado. El resultado es una rejilla descuadrada 30px, que en movil
+// empuja el contenido fuera de la pantalla (overflow horizontal).
+//
+// Se neutraliza el margen del .row EXTERNO cuando contiene un .container,
+// sin tocar el ancho fijo de 750px que Bootstrap aplica desde 768px.
+.row {
+    // Solo los .row de primer nivel (los que envuelven a un .container)
+    > .container {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
 //alignments
 .absolute-center {
     @include absolute-center(50%, 50%);
@@ -374,6 +444,19 @@ div:hover > h3 > .icon-header {
 
             &:hover {
                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        // En pantallas estrechas los 5 botones no caben en una sola fila y
+        // empujan la pagina hacia los lados. Se aprietan para que encajen.
+        @media only screen and (max-width: 480px) {
+            font-size: 130%;
+            margin: 0 0.15rem;
+
+            .social-btn, .social-btn:focus {
+                width: 2.2rem;
+                height: 2.2rem;
+                font-size: 80%;
             }
         }
 
@@ -606,7 +689,10 @@ div:hover > h3 > .icon-header {
 
     .bg-me {
         @extend %featBG;
-        background-image: url(../img/yiotis_lgbysea.jpg);
+        // Foto personal de Frank Cairampoma.
+        // Antes esta imagen se llamaba "yiotis_lgbysea.jpg" (heredada de la
+        // plantilla original); se renombro para eliminar la referencia a otro autor.
+        background-image: url(../img/frank_about.jpg);
         height: 25rem;
         margin-bottom: 2rem;
 
@@ -728,33 +814,418 @@ div:hover > h3 > .icon-header {
 }
 
 /*******************************************
+                STACK (WEB / MOBILE / AI)
+*******************************************/
+
+.stack {
+    padding-bottom: 2rem;
+
+    .stack-lead {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 300;
+    }
+
+    // Evita overflow horizontal en moviles: los <code> y los enlaces largos
+    // no deben forzar el ancho de la pagina.
+    .stack-note,
+    .stack-lead {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+
+        code {
+            display: inline;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+
+        a {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+    }
+
+    .stack-note-centered {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .stack-group {
+        margin-bottom: 2.5rem;
+    }
+
+    .stack-cards {
+        display: block;
+
+        @include mq-tablet {
+            // flex + gap en vez de margenes negativos: los margenes negativos
+            // hacen que el contenedor se salga 0.75rem por cada lado y la
+            // pagina gana scroll horizontal a partir de 768px.
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0;
+        }
+    }
+
+    .stack-card {
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        padding: 1.25rem 1rem;
+        margin-bottom: 1rem;
+        height: 100%;
+        transition: all 0.25s;
+
+        @include mq-tablet {
+            width: calc(50% - 0.75rem);
+            margin: 0;
+        }
+
+        @include mq-desktop {
+            width: calc(50% - 0.75rem);
+            margin: 0;
+        }
+
+        &:hover {
+            border-color: $colorMain;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        h4 {
+            text-align: left;
+            font-size: 120%;
+            color: white;
+            margin-bottom: 0.35rem;
+
+            &:after {
+                display: none;
+            }
+        }
+
+        .stack-card-sub {
+            display: block;
+            font-size: 90%;
+            font-weight: 300;
+            opacity: 0.7;
+            margin-bottom: 0.85rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                font-weight: 300;
+                font-size: 95%;
+                line-height: 1.6rem;
+                padding: 0.15rem 0;
+
+                @include mq-tablet {
+                    font-size: 105%;
+                }
+
+                .ion-icon {
+                    color: $colorMain;
+                    margin-right: 0.4rem;
+                    vertical-align: middle;
+                }
+            }
+        }
+
+        .stack-note {
+            display: block;
+            margin-top: 0.75rem;
+            font-size: 85%;
+            font-style: italic;
+            opacity: 0.75;
+        }
+
+        // Enlaces de respaldo: cada afirmacion de la tarjeta enlaza al repo
+        // publico del owner donde se puede verificar.
+        .stack-links {
+            list-style: none;
+            padding: 0;
+            margin: 0.75rem 0 0;
+
+            li {
+                font-weight: 300;
+                font-size: 85%;
+                line-height: 1.6rem;
+
+                .ion-icon {
+                    color: $colorMain;
+                    margin-right: 0.35rem;
+                    vertical-align: middle;
+                }
+
+                a {
+                    color: $colorMain;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+
+                    &:hover {
+                        color: $colorMainDark;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*******************************************
+                EXPERIENCE TIMELINE
+*******************************************/
+
+.experience {
+    padding-bottom: 2rem;
+
+    .experience-lead {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 300;
+    }
+
+    .timeline {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 0 0.75rem;
+        border-left: 2px solid $colorMain;
+
+        @include mq-tablet {
+            margin-left: 1.5rem;
+        }
+    }
+
+    .timeline-item {
+        position: relative;
+        padding: 0 0 2rem 1.5rem;
+
+        @include mq-tablet {
+            padding-left: 2rem;
+        }
+
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0.4rem;
+            left: -0.5rem;
+            width: 0.85rem;
+            height: 0.85rem;
+            border-radius: 50%;
+            background-color: $colorMain;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+
+            @include mq-tablet {
+                left: -0.62rem;
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+    }
+
+    .timeline-head {
+        margin-bottom: 0.35rem;
+    }
+
+    .timeline-role {
+        font-size: 130%;
+        font-weight: 400;
+        text-transform: none;
+        color: $colorBlack;
+        margin: 0;
+
+        @include mq-tablet {
+            font-size: 150%;
+        }
+    }
+
+    .timeline-company {
+        color: $colorMain;
+        font-weight: 400;
+        margin: 0;
+        font-size: 110%;
+    }
+
+    .timeline-meta {
+        font-size: 90%;
+        opacity: 0.75;
+        margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+        margin: 0;
+        font-weight: 300;
+        font-size: 100%;
+
+        @include mq-tablet {
+            font-size: 110%;
+        }
+    }
+
+    .timeline-tags {
+        list-style: none;
+        padding: 0;
+        margin: 0.6rem 0 0;
+
+        li {
+            display: inline-block;
+            background-color: rgba(52, 152, 219, 0.12);
+            border: 1px solid rgba(52, 152, 219, 0.4);
+            border-radius: 2rem;
+            color: $colorMainDark;
+            font-size: 80%;
+            font-weight: 400;
+            margin: 0 0.35rem 0.35rem 0;
+            padding: 0.15rem 0.7rem;
+        }
+    }
+}
+
+/*******************************************
+                AI PROJECTS
+*******************************************/
+
+.ai-projects {
+    padding-bottom: 2rem;
+
+    .ai-projects-lead {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 300;
+    }
+
+    .ai-cards {
+        display: block;
+
+        @include mq-tablet {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0;
+        }
+    }
+
+    .ai-card {
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-left: 3px solid $colorMain;
+        border-radius: 4px;
+        padding: 1.25rem 1.25rem;
+        margin-bottom: 1.25rem;
+        transition: all 0.25s;
+
+        @include mq-tablet {
+            width: calc(50% - 0.75rem);
+            margin: 0;
+        }
+
+        &:hover {
+            border-color: $colorMain;
+            border-left-color: $colorMain;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        h4 {
+            text-align: left;
+            font-size: 120%;
+            color: white;
+            margin-bottom: 0.25rem;
+
+            &:after {
+                display: none;
+            }
+        }
+
+        .ai-status {
+            display: inline-block;
+            font-size: 75%;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.08rem;
+            padding: 0.15rem 0.7rem;
+            border-radius: 2rem;
+            margin-bottom: 0.75rem;
+            background-color: rgba(52, 152, 219, 0.18);
+            border: 1px solid rgba(52, 152, 219, 0.5);
+            color: $colorMain;
+        }
+
+        p {
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0;
+
+            li {
+                font-weight: 300;
+                font-size: 95%;
+                line-height: 1.6rem;
+
+                .ion-icon {
+                    color: $colorMain;
+                    margin-right: 0.4rem;
+                    vertical-align: middle;
+                }
+            }
+        }
+
+        .ai-links {
+            margin-top: 0.9rem;
+
+            a {
+                display: inline-block;
+                color: $colorMain;
+                font-weight: 400;
+                font-size: 95%;
+                margin-right: 1rem;
+
+                &:hover {
+                    color: $colorMainDark;
+                }
+            }
+        }
+    }
+}
+
+/*******************************************
                 PORTFOLIO
 *******************************************/
 
 .portfolio {
     //portfolio navigation
     .portfolio-nav {
-        display: block;
-        width: 22rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+        max-width: 46rem;
         margin: 0 auto;
         text-align: center;
-        @include mq-tablet {
-            width: 28rem;
-        }
+        // Con display:flex los <li> son elementos flex y vuelven a mostrar
+        // las vinetas de la lista.
+        list-style: none;
+        padding-left: 0;
 
         li {
             border: 1px solid $colorMain;
             border-right: 0;
-            display: inline-block;
             cursor: pointer;
             margin: 0 !important;
-            padding: 0.75rem;
-            width: 5.5rem;
+            padding: 0.75rem 1rem;
+            flex: 1 1 auto;
+            white-space: nowrap;
             transition: all 0.25s;
-
-            @include mq-tablet {
-                width: 7rem;
-            }
 
             &:hover {
                 @extend .active-tab;
@@ -870,6 +1341,94 @@ div:hover > h3 > .icon-header {
 .contact {
     text-align: center;
 
+    .contact-lead {
+        font-weight: 300;
+        margin-bottom: 2rem;
+    }
+
+    //CTA buttons row
+    .contact-ctas {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto 2rem;
+        max-width: 56rem;
+
+        @include mq-tablet {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 0 auto 1rem;
+            max-width: 54rem;
+        }
+
+        li {
+            margin-bottom: 0.9rem;
+
+            @include mq-tablet {
+                width: calc(33.333% - 1rem);
+                margin: 0;
+            }
+        }
+
+        a.contact-cta {
+            display: block;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 4px;
+            padding: 1rem 0.75rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.25s;
+
+            &:hover, &:focus {
+                background-color: $colorMain;
+                border-color: $colorMain;
+                color: white;
+                text-decoration: none;
+            }
+
+            .cta-icon {
+                display: block;
+                font-size: 180%;
+                margin-bottom: 0.4rem;
+            }
+
+            .cta-label {
+                display: block;
+                font-weight: 400;
+                font-size: 110%;
+                text-transform: uppercase;
+                letter-spacing: 0.05rem;
+            }
+
+            .cta-value {
+                display: block;
+                font-weight: 300;
+                font-size: 90%;
+                word-break: break-word;
+            }
+        }
+    }
+
+    //secondary contact details
+    .contact-details {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            font-weight: 300;
+            margin-bottom: 0.4rem;
+
+            .ion-icon {
+                color: $colorMain;
+                margin-right: 0.4rem;
+                vertical-align: middle;
+            }
+        }
+    }
+
     form .row {
         margin: 1rem;
     }
@@ -895,6 +1454,27 @@ div:hover > h3 > .icon-header {
     #form-msg {
         height: 8rem;
     }
+}
+
+/*******************************************
+                COMPLETAR PLACEHOLDERS
+*******************************************/
+
+.to-complete {
+    display: inline-block;
+    background-color: rgba(241, 196, 15, 0.16);
+    border: 1px dashed rgba(241, 196, 15, 0.75);
+    border-radius: 3px;
+    color: #f1c40f;
+    font-family: 'Courier New', monospace;
+    font-size: 90%;
+    font-weight: 400;
+    padding: 0.1rem 0.45rem;
+    word-break: break-word;
+}
+
+.timeline-meta .to-complete {
+    font-size: 95%;
 }
 
 /*******************************************

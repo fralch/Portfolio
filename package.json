@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-frank-cairampoma",
+  "version": "2.0.0",
+  "description": "Portfolio de Frank Cairampoma - Fullstack Web & Mobile Developer con enfoque en IA (LLM). Sitio estatico HTML + Bootstrap 3 + jQuery + Sass.",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --no-source-map --style=compressed res/css/styles.scss res/css/styles.css",
+    "watch:css": "sass --watch --no-source-map --style=compressed res/css/styles.scss res/css/styles.css",
+    "serve": "http-server -p 8000 -c-1",
+    "start": "npm run build:css && npm run serve"
+  },
+  "devDependencies": {
+    "sass": "1.77.8"
+  }
+}
