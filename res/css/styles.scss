@@ -606,7 +606,10 @@ div:hover > h3 > .icon-header {
 
     .bg-me {
         @extend %featBG;
-        background-image: url(../img/header_bg.jpg);
+        // Foto personal de Frank Cairampoma.
+        // Antes esta imagen se llamaba "yiotis_lgbysea.jpg" (heredada de la
+        // plantilla original); se renombro para eliminar la referencia a otro autor.
+        background-image: url(../img/frank_about.jpg);
         height: 25rem;
         margin-bottom: 2rem;
 

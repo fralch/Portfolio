@@ -181,13 +181,14 @@ grep -n "COMPLETAR" index.html ingles.html
 
 ### Imagen de la sección "Sobre mí"
 
-La plantilla original usaba `res/img/yiotis_lgbysea.jpg`, una fotografía de otra
-persona heredada del tema base. El archivo **sigue en el repositorio** (no se
-borró nada), pero ya no se referencia: ahora la sección usa `res/img/header_bg.jpg`.
+La sección usa `res/img/frank_about.jpg`, que es la fotografía personal de
+Frank Cairampoma. Antes el archivo se llamaba `yiotis_lgbysea.jpg` (heredado
+de la plantilla original del tema); se renombró con `git mv` para eliminar la
+referencia a otro autor, sin cambiar el contenido.
 
-Para usar una imagen propia:
+Para sustituirla por otra imagen:
 
-1. Guarda el archivo en `res/img/` (por ejemplo `res/img/frank_about.jpg`).
+1. Guarda el archivo en `res/img/`.
 2. En `res/css/styles.scss`, cambia la regla `.about-me .bg-me`:
 
    ```scss
