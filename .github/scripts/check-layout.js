@@ -18,6 +18,7 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const net = require('net');
 const crypto = require('crypto');
+const os = require('os');
 const path = require('path');
 
 const BASE = process.env.PORTFOLIO_URL || 'http://localhost:8899';
@@ -82,12 +83,33 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function findChrome() {
   const candidates = [
+    // Windows
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
     'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    // Linux
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/snap/bin/chromium',
+    // macOS
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
   ];
   for (const c of candidates) if (fs.existsSync(c)) return c;
+
+  // En Linux, Chrome suele estar en el PATH.
+  if (process.platform !== 'win32') {
+    const { execFileSync } = require('child_process');
+    for (const bin of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) {
+      try {
+        const p = execFileSync('which', [bin], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+        if (p) return p;
+      } catch (e) { /* no está en el PATH */ }
+    }
+  }
   return null;
 }
 
@@ -112,10 +134,11 @@ const PAGES = ['index.html', 'ingles.html'];
     process.exit(1);
   }
 
-  const userDir = path.join(process.env.TEMP || '/tmp', 'portfolio-ci-chrome-' + Date.now());
+  const userDir = path.join(os.tmpdir(), 'portfolio-ci-chrome-' + Date.now());
   const proc = spawn(chrome, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
     '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
+    '--disable-dev-shm-usage',
     `--user-data-dir=${userDir}`, '--window-size=1280,900', 'about:blank',
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
 

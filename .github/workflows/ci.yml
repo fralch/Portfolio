@@ -79,6 +79,16 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Asegurar que hay un navegador disponible
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1 \
+             && ! command -v chromium >/dev/null 2>&1 \
+             && ! command -v chromium-browser >/dev/null 2>&1; then
+            echo "::error::no hay Chrome ni Chromium en el runner"
+            exit 1
+          fi
+          (google-chrome --version || chromium --version || chromium-browser --version) || true
+
       - name: Instalar el servidor estatico
         run: npm install --no-save http-server@14
 
@@ -86,10 +96,14 @@ jobs:
         run: |
           npx http-server -p 8899 -c-1 --silent &
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:8899/index.html > /dev/null; then break; fi
+            if curl -sf http://localhost:8899/index.html > /dev/null; then
+              echo "servidor listo"
+              exit 0
+            fi
             sleep 1
           done
-          curl -sf http://localhost:8899/index.html > /dev/null
+          echo "::error::el servidor no arranco"
+          exit 1
 
       - name: Comprobar overflow, filtro y errores de consola
         run: node .github/scripts/check-layout.js
