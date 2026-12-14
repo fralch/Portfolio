@@ -135,7 +135,7 @@
                                 <li><span class="color-main">Mobile:</span> React Native with Expo, React Native CLI, Flutter, native Android (Java / Kotlin) and REST API consumption.</li>
                                 <li><span class="color-main">Education:</span> Bachelor of Computer Science Engineering from the Continental University.</li>
                                 <li><span class="color-main">Hobbies:</span> Amateur photographer, clay sculpting lover, gamer, geek and dog lover.</li>
-                                <li><span class="color-main">Languages:</span> I speak Spanish, English and Portuguese.</li>
+                                <li><span class="color-main">Languages:</span> I speak Spanish, English and Portuguése.</li>
                             </ul>
                         </section>
                     </div>
@@ -146,7 +146,7 @@
         </div>
 
         <!-- Stack -->
-        <section class="row dark-container tools-row" style="background-color: #0D1117">
+        <section class="dark-container tools-row" style="background-color: #0D1117">
             <div class="container tools stack" id="stack">
                 <div class="row">
                     <h2>Stack</h2>
@@ -196,7 +196,7 @@
                                     <li><span class="ion-iphone ion-icon"></span>Native Android: Java and Kotlin</li>
                                     <li><span class="ion-iphone ion-icon"></span>React Navigation</li>
                                     <li><span class="ion-iphone ion-icon"></span>Maps, camera, GPS and push notification integration</li>
-                                    <li><span class="ion-iphone ion-icon"></span>Expo version <span class="to-complete">[COMPLETAR: state the Expo version he works with]</span></li>
+                                    <li><span class="ion-iphone ion-icon"></span>Expo versión <span class="to-complete">[COMPLETAR: state the Expo versión he works with]</span></li>
                                 </ul>
                             </div>
                             <div class="stack-card">
@@ -205,25 +205,32 @@
                                 <ul>
                                     <li><span class="ion-ios-gear-outline ion-icon"></span>Integration of language model APIs</li>
                                     <li><span class="ion-ios-gear-outline ion-icon"></span>Prompt engineering and LLM flow design</li>
-                                    <li><span class="ion-ios-gear-outline ion-icon"></span>RAG and semantic search <span class="to-complete">[COMPLETAR: confirm whether used in production]</span></li>
+                                    <li><span class="ion-ios-gear-outline ion-icon"></span>Translation and natural language processing</li>
+                                    <li><span class="ion-ios-gear-outline ion-icon"></span>Structured JSON output from the model</li>
+                                    <li><span class="ion-ios-gear-outline ion-icon"></span>AI-assisted development tooling in my day-to-day work</li>
+                                    <li><span class="ion-ios-gear-outline ion-icon"></span>RAG and semantic search <span class="to-complete">[COMPLETAR: confirm whether he applies it in production]</span></li>
                                     <li><span class="ion-ios-gear-outline ion-icon"></span>Agents and task automation <span class="to-complete">[COMPLETAR: confirm]</span></li>
                                     <li><span class="ion-ios-gear-outline ion-icon"></span>Vector databases <span class="to-complete">[COMPLETAR: confirm]</span></li>
-                                    <li><span class="ion-ios-gear-outline ion-icon"></span>Translation and natural language processing</li>
-                                    <li><span class="ion-ios-gear-outline ion-icon"></span>AI-assisted development tooling in my day-to-day work</li>
                                 </ul>
-                                <span class="stack-note">The highlighted technologies need the owner's confirmation before being published as production experience.</span>
+                                <ul class="stack-links">
+                                    <li><span class="ion-code-working ion-icon"></span>Language model API integration: <a href="https://github.com/fralch/pichangas_backend" target="_blank" rel="noopener">pichangas_backend</a> (NestJS controller with system prompts and JSON output) and <a href="https://github.com/fralch/QueCocinoHoy" target="_blank" rel="noopener">QueCocinoHoy</a> (React Native mobile app consuming the API)</li>
+                                    <li><span class="ion-code-working ion-icon"></span>Automated catalog translation: <a href="https://github.com/fralch/TraducirTable" target="_blank" rel="noopener">TraducirTable</a></li>
+                                </ul>
+                                <span class="stack-note">The highlighted items need the owner's confirmation: there is no public evidence of RAG, agents or vector databases in his repositories.</span>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <p class="stack-note" style="text-align:center;">This section is backed by the owner's public <a href="https://github.com/fralch?tab=repositories" target="_blank" rel="noopener">GitHub API</a>: every technology listed shows up in the <code>package.json</code> or in the file tree of his repositories.</p>
                     </div>
-                </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <p class="stack-note stack-note-centered">This section is backed by the owner's public <a href="https://github.com/fralch?tab=repositories" target="_blank" rel="noopener">GitHub API</a>: every technology listed shows up in the <code>package.json</code> or in the file tree of his repositories.</p>
+                        </div>
+                    </div>
             </div>
         </section>
 
         <!-- Experience -->
-        <section class="row dark-container tools-row" style="background-color: #fff;">
+        <section class="dark-container tools-row" style="background-color: #fff;">
             <div class="container tools experience" id="experiencia">
                 <div class="row">
                     <h2 style="color: black;">Experience</h2>
@@ -346,7 +353,7 @@
         </section>
 
         <!-- AI / LLM projects -->
-        <section class="row dark-container tools-row" style="background-color: #0D1117;">
+        <section class="dark-container tools-row" style="background-color: #0D1117;">
             <div class="container tools ai-projects" id="proyectos-ia">
                 <div class="row">
                     <h2>AI / LLM Projects</h2>
@@ -357,6 +364,22 @@
 
                 <div class="row">
                     <div class="ai-cards">
+
+                        <div class="ai-card">
+                            <span class="ai-status">In production</span>
+                            <h4>QueCocinoHoy — GPT recipe assistant</h4>
+                            <p>A mobile app that tells the user what to cook with the ingredients they already have at home. The language model receives the ingredients and the country, and returns the recipe with its nutritional information in a structured format.</p>
+                            <ul>
+                                <li><span class="ion-ios-checkmark-outline ion-icon"></span>React Native (Expo) mobile app, client and backend</li>
+                                <li><span class="ion-ios-checkmark-outline ion-icon"></span>Direct call to the language model API from the app</li>
+                                <li><span class="ion-ios-checkmark-outline ion-icon"></span>System prompt instructing a JSON-formatted answer</li>
+                                <li><span class="ion-ios-checkmark-outline ion-icon"></span>NestJS backend with its own AI controller</li>
+                            </ul>
+                            <div class="ai-links">
+                                <a href="https://github.com/fralch/QueCocinoHoy" target="_blank" rel="noopener">Mobile app</a>
+                                <a href="https://github.com/fralch/pichangas_backend" target="_blank" rel="noopener">Backend</a>
+                            </div>
+                        </div>
 
                         <div class="ai-card">
                             <span class="ai-status">In progress</span>
@@ -419,7 +442,7 @@
         </section>
 
         <!-- GitHub contributions -->
-        <section class="row dark-container tools-row" style="background-color: #fff">
+        <section class="dark-container tools-row" style="background-color: #fff">
             <div class="container tools" id="github">
                 <div class="row">
                     <h3 style="color: black">Fralch's GitHub Contributions </h3>
@@ -444,15 +467,16 @@
                 <div class="row">
                     <ul class="portfolio-nav">
                         <li class="active-tab" data-filter="all">All</li>
-                        <li data-filter="1">Systems</li>
-                        <li data-filter="2">Web</li>
+                        <li data-filter="1">Management systems</li>
+                        <li data-filter="2">E-commerce</li>
+                        <li data-filter="3">Institutional web</li>
                     </ul>
                 </div>
 
                 <div class="row">
                     <div class="showcase-container clearfix" id="showcase-container">
 
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
                             <img class="img-responsive showcase-img" src="res/img/credipyme.jpg" alt="Credipyme credit management platform">
                             <div class="item-desc">
                                 <h4>Credipyme</h4>
@@ -460,7 +484,7 @@
                                 <a class="button " href="https://credipyme.com.pe/" target="_blank" rel="noopener">Visit</a>
                             </div>
                         </section>
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
                             <img class="img-responsive showcase-img" src="res/img/cajacentro.jpg" alt="Caja Centro credit management platform">
                             <div class="item-desc">
                                 <h4>Caja Centro</h4>
@@ -468,7 +492,7 @@
                                 <a class="button " href="https://www.cajacentro.com.pe/" target="_blank" rel="noopener">Visit</a>
                             </div>
                         </section>
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
                             <img class="img-responsive showcase-img" src="res/img/zgroup.jpg" alt="Zgroup container management system">
                             <div class="item-desc">
                                 <h4>Zgroup</h4>
@@ -476,7 +500,7 @@
                                 <a class="button " href="https://www.zgroup.com.pe/es" target="_blank" rel="noopener">Visit</a>
                             </div>
                         </section>
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="3">
                             <img class="img-responsive showcase-img" src="res/img/tecsup.png" alt="TECSUP, technology studies center">
                             <div class="item-desc">
                                 <h4>TECSUP</h4>
@@ -484,7 +508,7 @@
                                 <a class="button " href="https://www.tecsup.edu.pe/" target="_blank" rel="noopener">Visit</a>
                             </div>
                         </section>
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1, 2">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="2">
                             <img class="img-responsive showcase-img" src="res/img/showcase_filterizr.jpg" alt="WareHouse computer equipment web store">
                             <div class="item-desc">
                                 <h4>WareHouse</h4>
@@ -502,7 +526,7 @@
                             </div>
                         </section>
 
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="3">
                             <img class="img-responsive showcase-img" src="res/img/showcase_xtremetravels.jpg" alt="Trilce schools website">
                             <div class="item-desc">
                                 <h4>Trilce</h4>
@@ -511,7 +535,7 @@
                             </div>
                         </section>
 
-                        <section class="col-sm-6 filtr-item showcase-item" data-category="1">
+                        <section class="col-sm-6 filtr-item showcase-item" data-category="2">
                             <img class="img-responsive showcase-img" src="res/img/showcase_akustix.jpg" alt="Zombie online store">
                             <div class="item-desc">
                                 <h4>Zombie</h4>
@@ -527,7 +551,7 @@
         </div>
 
         <!-- Contact -->
-        <div class="row contact-row dark-container">
+        <div class="contact-row dark-container">
             <section class="container contact" id="contact">
                 <div class="row">
                     <h2>Contact me</h2>
@@ -571,7 +595,7 @@
         </div>
 
         <!-- Footer -->
-        <div class="row dark-container">
+        <div class="dark-container">
             <footer class="footer-main">
                 <p></p>
             </footer>

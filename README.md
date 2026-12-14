@@ -173,27 +173,43 @@ grep -n "COMPLETAR" index.html ingles.html
 
 | Sección                  | Qué falta                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
-| Stack — IA y LLM         | Confirmar si RAG, agentes y bases vectoriales son experiencia real        |
+| Stack — IA y LLM         | Confirmar RAG, búsqueda semántica, agentes y bases vectoriales           |
 | Stack — Web Backend      | Confirmar PostgreSQL y Redis                                               |
 | Stack — Web Frontend     | Confirmar si sigue usando jQuery en proyectos actuales                     |
 | Stack — Mobile           | Indicar la versión de Expo que maneja                                     |
 | Experiencia              | Años y rol exacto de cada empresa                                        |
-| Proyectos IA             | Estado real, fecha y enlaces a repositorio o demo de cada proyecto       |
-| Portafolio               | `zombie.pe` no resuelve: actualizar la URL                               |
+| Proyectos IA             | Estado real, fecha y enlaces de los proyectos que siguen en curso        |
+| Portafolio               | `zombie.pe` no resuelve: actualizar la URL                                |
 | Contacto                 | Ciudad de referencia y disponibilidad para proyectos remotos              |
 
 ### Sobre la sección Stack
 
 La sección **Stack** está respaldada por la **API pública de GitHub** del owner
-(<https://github.com/fralch>): cada tecnología listada aparece en el
-`package.json`, en el `pubspec.yaml` o en el árbol de archivos de alguno de sus
-repositorios. Es lo que permite afirmar React Native, Expo, Flutter, Laravel,
-FastAPI, NestJS, Docker o GitHub Actions sin inventar nada.
+(<https://github.com/fralch>). Cada tecnología listada se puede verificar en sus
+repositorios públicos, de dos formas:
 
-Lo que **no** aparece ni con repos ni con `package.json` —versiones concretas de
-Expo, PostgreSQL, Redis, RAG, bases vectoriales, agentes, proveedores de LLM,
-años de experiencia o métricas— queda marcado con `[COMPLETAR: ...]` para que lo
-confirme el owner.
+1. **En los metadatos**: el lenguaje del repo, el `package.json`, el
+   `pubspec.yaml` o el `composer.json`. Ejemplos: React Native + Expo
+   (`Zarahemla`, `Gym`, `Villding`), Laravel (`Watuy`, `3dcad`,
+   `megaEquipamiento`), FastAPI (`LearningFastAPI`), NestJS
+   (`pichangas_backend`), Three.js (`3dcad`), Tailwind (`megaEquipamiento`).
+2. **En el código fuente**: hay integraciones que no dejan rastro en los
+   metadatos porque llaman a la API a pelo con `fetch`/`axios` en vez de usar
+   un SDK. Es el caso de la tarjeta de **IA y LLM**:
+   - [`pichangas_backend/src/gpt/gpt.controller.ts`](https://github.com/fralch/pichangas_backend)
+     — controller NestJS que llama a la API de modelos de lenguaje con un
+     *prompt* de sistema y salida estructurada en JSON.
+   - [`QueCocinoHoy/utils/cocinando.js`](https://github.com/fralch/QueCocinoHoy)
+     — app móvil React Native que consume la misma API desde el cliente.
+
+   Un escaneo automático **solo de `package.json` no encuentra estas
+   integraciones**, porque no usan el SDK `openai`. La tarjeta enlaza a los
+   repos para que cualquiera pueda comprobarlo.
+
+Lo que **no** aparece ni en los metadatos ni en el código fuente —versiones
+concretas de Expo, PostgreSQL, Redis, **RAG**, **búsqueda semántica**,
+**agentes**, **bases de datos vectoriales**, años de experiencia o métricas—
+queda marcado con `[COMPLETAR: ...]` para que lo confirme el owner.
 
 Puedes re-verificarlo tú mismo:
 
@@ -203,7 +219,21 @@ curl -s https://api.github.com/users/fralch/repos?per_page=100 | jq -r '.[].lang
 
 # dependencias de un repo concreto
 curl -s https://raw.githubusercontent.com/fralch/Zarahemla/master/package.json | jq '.dependencies'
+
+# integraciones de IA que no aparecen en los metadatos (búsqueda en el código)
+for r in QueCocinoHoy pichangas_backend; do
+  echo "== $r =="
+  curl -s "https://api.github.com/repos/fralch/$r/git/trees/main?recursive=1" \
+    | jq -r '.tree[].path' | grep -E '\.(ts|js)$'
+done
 ```
+
+### Sobre la sección de Proyectos IA
+
+La primera tarjeta (**QueCocinoHoy**) es un proyecto real y publicado, con
+enlaces a su app móvil y a su backend. Las demás son líneas de trabajo en curso
+y llevan marcadores `[COMPLETAR: ...]` con lo que el owner debe confirmar
+(estado, fechas, enlaces).
 
 
 

@@ -338,6 +338,55 @@ div:hover > h3 > .icon-header {
     color: white;
 }
 
+// Red de seguridad global contra el overflow horizontal en moviles.
+// Cualquier bloque con contenido largo (code, URLs, palabras sin espacios)
+// se parte antes de ensanchar la pagina.
+body {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+
+    code, pre, samp, kbd {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+}
+
+// Bootstrap 3 da a .row un margen negativo de -15px para compensar el padding
+// de .container. Pero a partir de 768px .container tiene ancho fijo (750px)
+// y el .row se sale 15px del viewport, generando scroll horizontal.
+//
+// Se compensa el margen del .row cuando esta dentro de un .container: el
+// padding del contenedor ya hace de guia.
+.container {
+    > .row {
+        margin-left: 0;
+        margin-right: 0;
+
+        // Y las columnas se ajustan para ocupar el ancho del contenido.
+        > [class*="col-"] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
+
+// La plantilla de Bootstrap 3 anida un .row dentro de otro .row: el
+// <section class="row ..."> que envuelve cada seccion ya aporta el margen
+// negativo de -15px, y dentro el .container vuelve a sumar 15px de padding
+// a cada lado. El resultado es una rejilla descuadrada 30px, que en movil
+// empuja el contenido fuera de la pantalla (overflow horizontal).
+//
+// Se neutraliza el margen del .row EXTERNO cuando contiene un .container,
+// sin tocar el ancho fijo de 750px que Bootstrap aplica desde 768px.
+.row {
+    // Solo los .row de primer nivel (los que envuelven a un .container)
+    > .container {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
 //alignments
 .absolute-center {
     @include absolute-center(50%, 50%);
@@ -395,6 +444,19 @@ div:hover > h3 > .icon-header {
 
             &:hover {
                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        // En pantallas estrechas los 5 botones no caben en una sola fila y
+        // empujan la pagina hacia los lados. Se aprietan para que encajen.
+        @media only screen and (max-width: 480px) {
+            font-size: 130%;
+            margin: 0 0.15rem;
+
+            .social-btn, .social-btn:focus {
+                width: 2.2rem;
+                height: 2.2rem;
+                font-size: 80%;
             }
         }
 
@@ -764,6 +826,34 @@ div:hover > h3 > .icon-header {
         font-weight: 300;
     }
 
+    // Evita overflow horizontal en moviles: los <code> y los enlaces largos
+    // no deben forzar el ancho de la pagina.
+    .stack-note,
+    .stack-lead {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+
+        code {
+            display: inline;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+
+        a {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+    }
+
+    .stack-note-centered {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .stack-group {
         margin-bottom: 2.5rem;
     }
@@ -772,9 +862,13 @@ div:hover > h3 > .icon-header {
         display: block;
 
         @include mq-tablet {
+            // flex + gap en vez de margenes negativos: los margenes negativos
+            // hacen que el contenedor se salga 0.75rem por cada lado y la
+            // pagina gana scroll horizontal a partir de 768px.
             display: flex;
             flex-wrap: wrap;
-            margin: 0 -0.75rem;
+            gap: 1.5rem;
+            margin: 0;
         }
     }
 
@@ -788,13 +882,13 @@ div:hover > h3 > .icon-header {
         transition: all 0.25s;
 
         @include mq-tablet {
-            width: calc(50% - 1.5rem);
-            margin: 0 0.75rem 1.5rem;
+            width: calc(50% - 0.75rem);
+            margin: 0;
         }
 
         @include mq-desktop {
-            width: calc(50% - 1.5rem);
-            margin: 0 0.75rem 1.5rem;
+            width: calc(50% - 0.75rem);
+            margin: 0;
         }
 
         &:hover {
@@ -850,6 +944,36 @@ div:hover > h3 > .icon-header {
             font-size: 85%;
             font-style: italic;
             opacity: 0.75;
+        }
+
+        // Enlaces de respaldo: cada afirmacion de la tarjeta enlaza al repo
+        // publico del owner donde se puede verificar.
+        .stack-links {
+            list-style: none;
+            padding: 0;
+            margin: 0.75rem 0 0;
+
+            li {
+                font-weight: 300;
+                font-size: 85%;
+                line-height: 1.6rem;
+
+                .ion-icon {
+                    color: $colorMain;
+                    margin-right: 0.35rem;
+                    vertical-align: middle;
+                }
+
+                a {
+                    color: $colorMain;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+
+                    &:hover {
+                        color: $colorMainDark;
+                    }
+                }
+            }
         }
     }
 }
@@ -982,7 +1106,8 @@ div:hover > h3 > .icon-header {
         @include mq-tablet {
             display: flex;
             flex-wrap: wrap;
-            margin: 0 -0.75rem;
+            gap: 1.5rem;
+            margin: 0;
         }
     }
 
@@ -996,8 +1121,8 @@ div:hover > h3 > .icon-header {
         transition: all 0.25s;
 
         @include mq-tablet {
-            width: calc(50% - 1.5rem);
-            margin: 0 0.75rem 1.5rem;
+            width: calc(50% - 0.75rem);
+            margin: 0;
         }
 
         &:hover {
@@ -1079,27 +1204,28 @@ div:hover > h3 > .icon-header {
 .portfolio {
     //portfolio navigation
     .portfolio-nav {
-        display: block;
-        width: 22rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+        width: 100%;
+        max-width: 46rem;
         margin: 0 auto;
         text-align: center;
-        @include mq-tablet {
-            width: 28rem;
-        }
+        // Con display:flex los <li> son elementos flex y vuelven a mostrar
+        // las vinetas de la lista.
+        list-style: none;
+        padding-left: 0;
 
         li {
             border: 1px solid $colorMain;
             border-right: 0;
-            display: inline-block;
             cursor: pointer;
             margin: 0 !important;
-            padding: 0.75rem;
-            width: 5.5rem;
+            padding: 0.75rem 1rem;
+            flex: 1 1 auto;
+            white-space: nowrap;
             transition: all 0.25s;
-
-            @include mq-tablet {
-                width: 7rem;
-            }
 
             &:hover {
                 @extend .active-tab;
@@ -1231,7 +1357,8 @@ div:hover > h3 > .icon-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 0 -0.75rem 1rem;
+            gap: 1.5rem;
+            margin: 0 auto 1rem;
             max-width: 54rem;
         }
 
@@ -1239,8 +1366,8 @@ div:hover > h3 > .icon-header {
             margin-bottom: 0.9rem;
 
             @include mq-tablet {
-                width: calc(33.333% - 1.5rem);
-                margin: 0 0.75rem 1.5rem;
+                width: calc(33.333% - 1rem);
+                margin: 0;
             }
         }
 
