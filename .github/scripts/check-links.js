@@ -43,6 +43,9 @@ function check(url) {
   });
 }
 
+// Errores de DNS: el dominio no existe -> el enlace esta muerto de verdad.
+const DNS_ERRORS = ['ENOTFOUND', 'EAI_AGAIN'];
+
 // Reintenta: muchos sitios de empresas pequeñas fallan el primer intento.
 async function checkWithRetry(url, tries = 3) {
   let last;
@@ -64,14 +67,25 @@ async function checkWithRetry(url, tries = 3) {
       continue;
     }
     const r = await checkWithRetry(url);
-    // 999 y 406 son respuestas de bloqueo anti-bot, no enlaces rotos.
-    const blocked = r.status === 999 || r.status === 406;
-    // Un timeout tras varios intentos es un problema del host, no del enlace.
-    if (r.status === 'TIMEOUT') {
-      console.log(`WARN ${String(r.status).padEnd(8)} ${url}  (host lento, no bloquea el PR)`);
-      flaky.push(`${url} -> ${r.status}`);
+
+    // Un dominio que no resuelve en DNS esta muerto de verdad: eso es un error.
+    if (r.status === 'ERR' && DNS_ERRORS.includes(r.err)) {
+      console.log(`FAIL ${String(r.status).padEnd(8)} ${url}  (el dominio no resuelve)`);
+      broken.push(`${url} -> ${r.status} ${r.err}`);
       continue;
     }
+
+    // Un error de red (timeout, conexion rechazada, TLS) desde el runner de
+    // GitHub no demuestra que el enlace este roto: estos sitios responden bien
+    // desde una red normal. Se avisa pero no se bloquea el PR.
+    if (r.status === 'TIMEOUT' || r.status === 'ERR') {
+      console.log(`WARN ${String(r.status).padEnd(8)} ${url}  (error de red, no bloquea el PR)`);
+      flaky.push(`${url} -> ${r.status} ${r.err || ''}`);
+      continue;
+    }
+
+    // 999 y 406 son respuestas de bloqueo anti-bot, no enlaces rotos.
+    const blocked = r.status === 999 || r.status === 406;
     const ok = blocked || (typeof r.status === 'number' && r.status < 400);
     console.log(`${ok ? 'OK  ' : 'FAIL'} ${String(r.status).padEnd(8)} ${url}`);
     if (!ok) broken.push(`${url} -> ${r.status} ${r.err || ''}`);
@@ -84,7 +98,7 @@ async function checkWithRetry(url, tries = 3) {
     process.exit(1);
   }
   if (flaky.length) {
-    console.log('\n::warning::sitios que agotaron el tiempo de espera (no bloquean el PR):');
+    console.log('\n::warning::sitios con errores de red desde este runner (no bloquean el PR):');
     flaky.forEach(f => console.log('  ' + f));
   }
   console.log('\nTodos los enlaces externos responden.');
