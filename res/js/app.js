@@ -108,9 +108,20 @@ $(window).load(function() {
 
         $('.portfolio-nav li').click(function() {
             var item = $(this);
+            var filter = item.data('filter');
 
             $('.portfolio-nav li').removeClass('active-tab');
             item.addClass('active-tab');
+
+            if (filter === 'all') {
+                filterizd.filter();
+            }
+            else {
+                filterizd.filter(function() {
+                    var categories = ($(this).data('category') + '').split(',');
+                    return $.inArray(filter.toString(), categories) !== -1;
+                });
+            }
         });
 
     });
